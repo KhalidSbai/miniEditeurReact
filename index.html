@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Atelier React</title>
+<meta name="claude:search" content="Atelier de code React en français : un éditeur à gauche et un aperçu en direct à droite, avec une console. Mode libre et exercices guidés par niveau (débutant, intermédiaire, avancé) avec solutions. Ressemble à un mini CodeSandbox ou VS Code simplifié.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#10202f">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Atelier React">
+<style>
+:root{--bg:#f4f6f8;--pn:#fff;--fg:#14202e;--mu:#5d6b7a;--bd:#d3dae1;--ac:#0b7a6b;--acf:#fff;--ed:#10202f;--edf:#e4edf5;--er:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b141d;--pn:#13202d;--fg:#e6edf3;--mu:#8da0b3;--bd:#26384a;--ac:#3fd1b5;--acf:#06201b;--ed:#0a121a;--er:#ff7b6b}}
+:root[data-theme="dark"]{--bg:#0b141d;--pn:#13202d;--fg:#e6edf3;--mu:#8da0b3;--bd:#26384a;--ac:#3fd1b5;--acf:#06201b;--ed:#0a121a;--er:#ff7b6b}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;background:var(--pn);border-bottom:1px solid var(--bd)}
+h1{font-size:16px;margin:0 8px 0 0}
+button,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:5px 10px;cursor:pointer}
+button.p{background:var(--ac);color:var(--acf);border-color:var(--ac);font-weight:600}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+#info{padding:8px 12px;background:var(--pn);border-bottom:1px solid var(--bd);max-height:30vh;overflow:auto}
+#info b{display:block}
+#info details{margin-top:4px}
+#info pre{background:var(--ed);color:var(--edf);padding:8px;border-radius:6px;overflow:auto;margin:6px 0 0;font-size:13px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bd)}
+.col{background:var(--pn);display:flex;flex-direction:column;min-height:0;min-width:0}
+#wrap{position:relative;flex:1;min-height:0;background:var(--ed);font-size:var(--fs,14px)}
+#hl,#ed{position:absolute;inset:0;margin:0;border:0;padding:12px 12px 60px 56px;font-size:inherit;font-family:ui-monospace,Menlo,Consolas,monospace;line-height:1.5;tab-size:2;white-space:pre;overflow:auto}
+#hl{overflow:hidden;pointer-events:none;color:var(--edf);counter-reset:n}
+#ed{resize:none;background:transparent;color:transparent;caret-color:var(--edf)}
+#ed::selection{background:rgba(110,160,255,.4)}
+.l{display:block;position:relative;min-height:1.5em}
+.l::before{counter-increment:n;content:counter(n);position:absolute;right:100%;margin-right:14px;color:#5d7285}
+.kc{color:#6f879b;font-style:italic}.ks{color:#a5d6a7}.kk{color:#c792ea}.kn{color:#f7b36b}.kt{color:#7fdbff}.kh{color:#ffd479}
+#help{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:12px}
+#help[hidden]{display:none}
+#help .box{background:var(--pn);color:var(--fg);max-width:580px;width:100%;max-height:88vh;overflow:auto;padding:16px 18px;border-radius:10px}
+#help h2{margin:0 0 4px;font-size:18px}#help h3{margin:14px 0 4px;font-size:15px}
+#help ul{margin:0;padding-left:18px}#help li{margin:3px 0}#help td{padding:2px 10px 2px 0;vertical-align:top}
+kbd,#help code{background:var(--bg);border:1px solid var(--bd);border-radius:4px;padding:0 5px;font:12px ui-monospace,Menlo,monospace}
+#fr{flex:1;border:0;width:100%;background:#fff;min-height:0}
+#con{height:90px;overflow:auto;background:var(--ed);color:var(--edf);font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:6px 10px;border-top:1px solid var(--bd)}
+#con .error{color:var(--er)}#con .warn{color:#e0a800}
+.tg{display:none}
+#bar{display:flex;gap:4px;padding:4px 6px;overflow-x:auto;background:var(--pn);border-top:1px solid var(--bd)}
+#bar button{padding:3px 10px;font:14px ui-monospace,Menlo,monospace;flex:none}
+@media (max-width:800px){
+ main{grid-template-columns:1fr}
+ .tg{display:inline-block}
+ body[data-v="code"] #viewcol,body[data-v="view"] #codecol{display:none}
+}
+</style>
+</head>
+<body data-v="code">
+<header>
+ <h1>Atelier React</h1>
+ <select id="lvl" aria-label="Niveau"><option>Débutant</option><option selected>Intermédiaire</option><option>Avancé</option></select>
+ <button class="p" id="nx">Nouvel exercice</button>
+ <button id="fr0">Mode libre</button>
+ <button id="rs">Réinitialiser</button>
+ <button id="fm" aria-label="Réduire la police">A−</button><button id="fp" aria-label="Agrandir la police">A+</button>
+ <button id="fmt">Formater</button><button id="hp">Aide</button>
+ <button class="tg" data-v="code">Code</button><button class="tg" data-v="view">Aperçu</button>
+</header>
+<div id="info" hidden></div>
+<main>
+ <section class="col" id="codecol"><div id="wrap"><pre id="hl" aria-hidden="true"></pre><textarea id="ed" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Code React"></textarea></div><div id="bar" aria-label="Raccourcis de saisie"></div></section>
+ <section class="col" id="viewcol"><iframe id="fr" sandbox="allow-scripts allow-same-origin" title="Aperçu"></iframe><div id="con" aria-live="polite"></div></section>
+</main>
+<div id='help' hidden role='dialog' aria-modal='true' aria-labelledby='ht'><div class='box'>
+<button id='hx' style='float:right'>Fermer</button><h2 id='ht'>Aide</h2>
+<h3>Comment ça marche</h3>
+<ul>
+<li>Écris un composant nommé <code>App</code> : il s’affiche à droite, et l’aperçu se met à jour tout seul après une courte pause.</li>
+<li>Les hooks sont déjà disponibles : <code>useState</code>, <code>useEffect</code>, <code>useReducer</code>, <code>useContext</code>, <code>useRef</code>, <code>useMemo</code>, <code>useCallback</code>, <code>createContext</code>. Les lignes <code>import</code> sont ignorées.</li>
+<li>La console sous l’aperçu affiche les <code>console.log</code> et les erreurs. Les numéros de ligne et de colonne des erreurs correspondent à ceux de l’éditeur.</li>
+<li>Mode libre : ton propre code. Exercices : choisis un niveau puis « Nouvel exercice ». « Voir la solution » ne remplace pas ton code. « Réinitialiser » remet le code de départ.</li>
+<li>Ton code est enregistré dans ce navigateur, séparément pour le mode libre et pour chaque exercice.</li>
+<li>Limites : un seul fichier, React 18 uniquement (pas d’autres bibliothèques), pas de stockage navigateur dans l’aperçu.</li>
+</ul>
+<h3>Raccourcis (Cmd à la place de Ctrl sur Mac)</h3>
+<table>
+<tr><td><kbd>Tab</kbd> / <kbd>Maj</kbd>+<kbd>Tab</kbd></td><td>Indenter / désindenter (plusieurs lignes possibles)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>/</kbd></td><td>Commenter / décommenter</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td>Dupliquer la ligne</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Entrée</kbd></td><td>Relancer l’aperçu tout de suite</td></tr>
+<tr><td><kbd>Alt</kbd>+<kbd>Maj</kbd>+<kbd>F</kbd></td><td>Formater le code (bouton Formater)</td></tr>
+<tr><td><kbd>Échap</kbd></td><td>Fermer cette aide</td></tr>
+</table>
+<h3>Aides à la saisie</h3>
+<ul>
+<li>Les parenthèses, crochets, accolades et guillemets se ferment tout seuls. Sélectionne du texte puis tape un de ces symboles pour l’entourer.</li>
+<li>Les balises se ferment : <code>&lt;div&gt;</code> ajoute <code>&lt;/div&gt;</code>.</li>
+<li><kbd>Entrée</kbd> garde l’indentation et ouvre un bloc entre <code>{}</code> ou entre deux balises.</li>
+<li>Snippets, suivis de <kbd>Tab</kbd> : <code>rfc</code> (composant), <code>us</code> (useState), <code>ue</code> (useEffect), <code>clg</code> (console.log).</li>
+<li>Couleurs : mots-clés en violet, textes en vert, balises en bleu, hooks en jaune, nombres en orange, commentaires en gris.</li>
+</ul>
+<h3>Sur téléphone</h3>
+<ul>
+<li>Les boutons Code et Aperçu en haut changent d’écran.</li>
+<li>La barre sous l’éditeur donne les symboles du clavier : <code>{ } ( ) [ ] &lt; &gt; = =&gt;</code> et la tabulation.</li>
+<li><kbd>A−</kbd> et <kbd>A+</kbd> règlent la taille du texte.</li>
+</ul>
+</div></div>
+<script src="lib/babel.min.js"></script>
+<script src="lib/prettier-standalone.js"></script>
+<script src="lib/parser-babel.js"></script>
+<script>
+const FREE=`function App() {
+  const [n, setN] = useState(0);
+  return (
+    <div>
+      <h2>Bienvenue dans l’atelier</h2>
+      <button onClick={() => setN(n + 1)}>Clics : {n}</button>
+    </div>
+  );
+}`;
+const EX={
+"Débutant":[
+{t:"Carte de profil",d:"Crée un composant Carte qui reçoit les props nom et metier, puis affiche deux cartes dans App.",
+s:`// Crée le composant Carte ici (props : nom, metier)
+
+function App() {
+  return (
+    <div>
+      {/* affiche deux cartes */}
+    </div>
+  );
+}`,
+sol:`function Carte({ nom, metier }) {
+  return (
+    <div style={{ border: "1px solid #888", padding: 8, margin: 8 }}>
+      <b>{nom}</b><br />{metier}
+    </div>
+  );
+}
+function App() {
+  return (
+    <div>
+      <Carte nom="Sara" metier="Développeuse" />
+      <Carte nom="Omar" metier="Designer" />
+    </div>
+  );
+}`},
+{t:"Compteur",d:"Ajoute un état count et deux boutons + et − (le compteur ne descend jamais sous 0).",
+s:`function App() {
+  // const [count, setCount] = useState(0);
+  return <div>Compteur</div>;
+}`,
+sol:`function App() {
+  const [count, setCount] = useState(0);
+  return (
+    <div>
+      <button onClick={() => setCount(Math.max(0, count - 1))}>-</button>
+      <b> {count} </b>
+      <button onClick={() => setCount(count + 1)}>+</button>
+    </div>
+  );
+}`}],
+"Intermédiaire":[
+{t:"Liste de tâches",d:"Un formulaire pour ajouter une tâche, la liste des tâches, et un bouton pour supprimer chacune. Pense à la prop key.",
+s:`function App() {
+  const [tasks, setTasks] = useState([]);
+  const [text, setText] = useState("");
+  return <div>À compléter</div>;
+}`,
+sol:`function App() {
+  const [tasks, setTasks] = useState([]);
+  const [text, setText] = useState("");
+  const add = (e) => {
+    e.preventDefault();
+    if (!text.trim()) return;
+    setTasks([...tasks, { id: Date.now(), text }]);
+    setText("");
+  };
+  return (
+    <div>
+      <form onSubmit={add}>
+        <input value={text} onChange={(e) => setText(e.target.value)} />
+        <button>Ajouter</button>
+      </form>
+      <ul>
+        {tasks.map((t) => (
+          <li key={t.id}>
+            {t.text}
+            <button onClick={() => setTasks(tasks.filter((x) => x.id !== t.id))}>x</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}`},
+{t:"Chronomètre",d:"Affiche un compteur de secondes avec useEffect et setInterval, plus un bouton Pause / Reprendre. N’oublie pas le nettoyage.",
+s:`function App() {
+  const [s, setS] = useState(0);
+  // useEffect + setInterval ici
+  return <h2>{s} s</h2>;
+}`,
+sol:`function App() {
+  const [s, setS] = useState(0);
+  const [on, setOn] = useState(true);
+  useEffect(() => {
+    if (!on) return;
+    const id = setInterval(() => setS((x) => x + 1), 1000);
+    return () => clearInterval(id);
+  }, [on]);
+  return (
+    <div>
+      <h2>{s} s</h2>
+      <button onClick={() => setOn(!on)}>{on ? "Pause" : "Reprendre"}</button>
+    </div>
+  );
+}`},
+{t:"Recherche en direct",d:"Un champ de recherche qui filtre la liste de fruits pendant la frappe, sans tenir compte des majuscules. Affiche aussi le nombre de résultats.",
+s:`const FRUITS = ["Pomme", "Poire", "Banane", "Orange", "Fraise", "Mangue", "Ananas"];
+
+function App() {
+  const [q, setQ] = useState("");
+  return <div>À compléter</div>;
+}`,
+sol:`const FRUITS = ["Pomme", "Poire", "Banane", "Orange", "Fraise", "Mangue", "Ananas"];
+
+function App() {
+  const [q, setQ] = useState("");
+  const res = FRUITS.filter((f) => f.toLowerCase().includes(q.toLowerCase()));
+  return (
+    <div>
+      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher" />
+      <p>{res.length} résultat(s)</p>
+      <ul>{res.map((f) => <li key={f}>{f}</li>)}</ul>
+    </div>
+  );
+}`}],
+"Avancé":[
+{t:"Panier avec useReducer",d:"Gère un panier avec useReducer : actions add, remove et clear. Affiche la quantité par article et le total.",
+s:`const PRODUITS = [{ id: 1, nom: "Thé", prix: 20 }, { id: 2, nom: "Miel", prix: 45 }];
+
+function reducer(state, action) {
+  return state;
+}
+
+function App() {
+  const [cart, dispatch] = useReducer(reducer, {});
+  return <div>À compléter</div>;
+}`,
+sol:`const PRODUITS = [{ id: 1, nom: "Thé", prix: 20 }, { id: 2, nom: "Miel", prix: 45 }];
+
+function reducer(state, a) {
+  switch (a.type) {
+    case "add": return { ...state, [a.id]: (state[a.id] || 0) + 1 };
+    case "remove": {
+      const { [a.id]: _, ...rest } = state;
+      return rest;
+    }
+    case "clear": return {};
+    default: return state;
+  }
+}
+
+function App() {
+  const [cart, dispatch] = useReducer(reducer, {});
+  const total = PRODUITS.reduce((s, p) => s + p.prix * (cart[p.id] || 0), 0);
+  return (
+    <div>
+      {PRODUITS.map((p) => (
+        <p key={p.id}>
+          {p.nom} ({p.prix} DH) x {cart[p.id] || 0}
+          <button onClick={() => dispatch({ type: "add", id: p.id })}>+</button>
+          <button onClick={() => dispatch({ type: "remove", id: p.id })}>x</button>
+        </p>
+      ))}
+      <b>Total : {total} DH</b>
+      <button onClick={() => dispatch({ type: "clear" })}>Vider</button>
+    </div>
+  );
+}`},
+{t:"Thème avec Context",d:"Crée un contexte de thème (clair / sombre) partagé par deux composants enfants, avec un bouton qui bascule le thème.",
+s:`const ThemeCtx = createContext("clair");
+
+function App() {
+  return <div>À compléter</div>;
+}`,
+sol:`const ThemeCtx = createContext(null);
+
+function Bouton() {
+  const { theme, setTheme } = useContext(ThemeCtx);
+  return <button onClick={() => setTheme(theme === "clair" ? "sombre" : "clair")}>Basculer</button>;
+}
+function Boite() {
+  const { theme } = useContext(ThemeCtx);
+  const sombre = theme === "sombre";
+  return (
+    <div style={{ padding: 16, background: sombre ? "#222" : "#eee", color: sombre ? "#fff" : "#000" }}>
+      Thème : {theme}
+    </div>
+  );
+}
+function App() {
+  const [theme, setTheme] = useState("clair");
+  return (
+    <ThemeCtx.Provider value={{ theme, setTheme }}>
+      <Boite />
+      <Bouton />
+    </ThemeCtx.Provider>
+  );
+}`}]};
+
+const $=s=>document.querySelector(s);
+const ed=$("#ed"),fr=$("#fr"),con=$("#con"),info=$("#info"),lvl=$("#lvl");
+let cur=null,timer;
+const key=()=>cur?("react-ex-"+cur.l+"-"+cur.i):"react-libre";
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+function log(k,m){const d=document.createElement("div");d.className=k;d.textContent=m;con.appendChild(d);con.scrollTop=con.scrollHeight}
+
+function doc(js){
+ const R="lib/react.production.min.js",D="lib/react-dom.production.min.js";
+ return `<!DOCTYPE html><html><head><style>body{font-family:system-ui,sans-serif;margin:12px;color:#111;background:#fff}</style></head><body><div id="root"></div><script src="${R}"><\/script><script src="${D}"><\/script><script>
+const P=(t,a)=>parent.postMessage({t:t,m:a.map(String).join(" ")},"*");
+["log","warn","error"].forEach(k=>{const o=console[k];console[k]=(...a)=>{P(k,a);o.apply(console,a)}});
+onerror=(m)=>{P("error",[m])};
+try{
+const {useState,useEffect,useRef,useMemo,useCallback,useReducer,useContext,createContext,Fragment}=React;
+${js}
+ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App));
+}catch(e){P("error",[e.message])}
+<\/script></body></html>`;
+}
+
+function run(){
+ store.set(key(),ed.value);
+ con.innerHTML="";
+ if(!window.Babel){log("warn","Chargement de Babel…");return}
+ let code=ed.value.replace(/^[ \t]*import[^\n]*$/gm,"").replace(/^[ \t]*const\s*\{[^}]*\}\s*=\s*React;?[ \t]*$/gm,"");
+ try{fr.srcdoc=doc(Babel.transform(code,{presets:["react"]}).code)}
+ catch(e){log("error",e.message)}
+}
+const later=()=>{paint();clearTimeout(timer);timer=setTimeout(run,600)};
+ed.addEventListener("input",later);
+let busy=false,fs=14;
+const PAIRS={"(":")","[":"]","{":"}",'"':'"',"'":"'","`":"`"},VOID=["input","img","br","hr","meta","link"];
+const SN={rfc:"function Composant() {\n  return (\n    <div>$0</div>\n  );\n}",us:"const [valeur, setValeur] = useState($0);",ue:"useEffect(() => {\n  $0\n}, []);",clg:"console.log($0);"};
+function ins(x){ed.focus();if(!document.execCommand("insertText",false,x)){ed.setRangeText(x,ed.selectionStart,ed.selectionEnd,"end");later()}}
+function openTag(b){
+ if(b.endsWith("<"))return "";
+ const ms=[...b.matchAll(/<([A-Za-z][\w.]*)/g)];if(!ms.length)return null;
+ const m=ms[ms.length-1],t=b.slice(m.index+m[0].length);let d=0,q=null;
+ for(const c of t){if(q){if(c===q)q=null;continue}
+  if(c==='"'||c==="'"||c==="`")q=c;else if(c==="{")d++;else if(c==="}")d--;else if(c===">"&&d<=0)return null}
+ if(b.endsWith("/")||VOID.includes(m[1].toLowerCase()))return null;
+ return m[1];
+}
+ed.addEventListener("beforeinput",e=>{
+ if(busy)return;
+ const v=ed.value,s=ed.selectionStart,en=ed.selectionEnd,t=e.inputType;
+ const go=f=>{e.preventDefault();busy=true;try{f()}finally{busy=false}};
+ if(t==="insertText"&&e.data&&e.data.length===1){
+  const c=e.data,sel=v.slice(s,en),nx=v[s]||"",q="\"'`".includes(c);
+  if(sel&&PAIRS[c])return go(()=>{ins(c+sel+PAIRS[c]);ed.setSelectionRange(s+1,s+1+sel.length)});
+  if(s===en&&")]}\"'`".includes(c)&&nx===c)return go(()=>ed.setSelectionRange(s+1,s+1));
+  if(s===en&&PAIRS[c]&&!(q&&/\w/.test(v[s-1]||""))&&!/\w/.test(nx))return go(()=>{ins(c+PAIRS[c]);ed.setSelectionRange(s+1,s+1)});
+  if(s===en&&c===">"){const n=openTag(v.slice(0,s));if(n!==null)return go(()=>{ins(">"+"</"+n+">");ed.setSelectionRange(s+1,s+1)})}
+  return;
+ }
+ if(t==="deleteContentBackward"&&s===en&&s>0&&PAIRS[v[s-1]]===v[s])return go(()=>{ed.setSelectionRange(s-1,s+1);document.execCommand("delete")});
+ if(t==="insertLineBreak"||t==="insertParagraph"){
+  const ls=v.lastIndexOf("\n",s-1)+1,ind=/^[ \t]*/.exec(v.slice(ls,s))[0],p=v[s-1]||"",nx=v[s]||"";
+  const between=s===en&&((p&&PAIRS[p]===nx&&"([{".includes(p))||(p===">"&&v.slice(s).startsWith("</")));
+  const more=p&&"([{".includes(p);
+  return go(()=>{
+   if(between){ins("\n"+ind+"  \n"+ind);const c=s+1+ind.length+2;ed.setSelectionRange(c,c)}
+   else ins("\n"+ind+(more?"  ":""));
+  });
+ }
+});
+ed.addEventListener("keydown",e=>{
+ const v=ed.value,s=ed.selectionStart,en=ed.selectionEnd,mod=e.ctrlKey||e.metaKey;
+ const rng=()=>{const a=v.lastIndexOf("\n",s-1)+1;let b=v.indexOf("\n",en>s&&v[en-1]==="\n"?en-1:en);if(b<0)b=v.length;return [a,b]};
+ const edit=f=>{e.preventDefault();const [a,b]=rng();ed.setSelectionRange(a,b);const r=f(v.slice(a,b));ins(r);ed.setSelectionRange(a,a+r.length)};
+ if(e.key==="Tab"){
+  if(!e.shiftKey&&s===en){
+   e.preventDefault();
+   const w=/(\w+)$/.exec(v.slice(0,s)),sn=w&&SN[w[1]];
+   if(sn){const ind=/^[ \t]*/.exec(v.slice(v.lastIndexOf("\n",s-1)+1))[0],tx=sn.replace(/\n/g,"\n"+ind),i=tx.indexOf("$0"),a=s-w[1].length;ed.setSelectionRange(a,s);ins(tx.replace("$0",""));ed.setSelectionRange(a+i,a+i)}
+   else ins("  ");
+   return;
+  }
+  edit(t=>t.split("\n").map(l=>e.shiftKey?l.replace(/^( {1,2}|\t)/,""):"  "+l).join("\n"));
+ }
+ else if(mod&&e.key==="/")edit(t=>{const L=t.split("\n"),off=L.every(l=>!l.trim()||/^\s*\/\//.test(l));return L.map(l=>off?l.replace(/^(\s*)\/\/ ?/,"$1"):l.replace(/^(\s*)/,"$1// ")).join("\n")});
+ else if(mod&&e.key==="d"){e.preventDefault();const [a,b]=rng();ed.setSelectionRange(b,b);ins("\n"+v.slice(a,b))}
+ else if(mod&&e.key==="Enter"){e.preventDefault();clearTimeout(timer);run()}
+});
+const bar=$("#bar");
+["Tab","{","}","(",")","[","]","<",">","/","=","=>",";",'"',"'","`"].forEach(k=>{const b=document.createElement("button");b.textContent=k==="Tab"?"⇥":k;b.setAttribute("aria-label",k==="Tab"?"Tabulation":k);b.onmousedown=e=>e.preventDefault();b.onclick=()=>ins(k==="Tab"?"  ":k);bar.append(b)});
+const hl=$("#hl"),wrap=$("#wrap"),hv=$("#help");
+const RE=/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|(\b(?:function|const|let|var|return|if|else|for|while|import|from|export|default|new|class|switch|case|break|async|await|try|catch|true|false|null|undefined)\b)|(\b\d+(?:\.\d+)?\b)|(<\/?[A-Za-z][\w.]*|\/?>)|(\buse[A-Z]\w*)/g;
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const sync=()=>{hl.scrollTop=ed.scrollTop;hl.scrollLeft=ed.scrollLeft};
+function paint(){
+ const code=ed.value,L=[""],add=(c,t)=>t.split("\n").forEach((p,i)=>{if(i)L.push("");if(p)L[L.length-1]+=c?'<span class="'+c+'">'+esc(p)+"</span>":esc(p)});
+ let last=0;
+ for(const m of code.matchAll(RE)){
+  const i=m.index;
+  if(m[5]===">"&&code[i-1]==="=")continue;
+  add("",code.slice(last,i));
+  add(["kc","ks","kk","kn","kt","kh"][m.slice(1,7).findIndex(x=>x!==undefined)],m[0]);
+  last=i+m[0].length;
+ }
+ add("",code.slice(last));
+ hl.innerHTML=L.map(l=>'<span class="l">'+l+"</span>").join("");
+ sync();
+}
+ed.addEventListener("scroll",sync);
+function fmt(){
+ if(!window.prettier||!window.prettierPlugins){log("warn","Le formateur se charge encore, réessaie dans un instant.");return}
+ try{const out=prettier.format(ed.value,{parser:"babel",plugins:prettierPlugins,tabWidth:2}).trimEnd();ed.focus();ed.select();ins(out)}
+ catch(e){con.innerHTML="";log("error","Formatage impossible : "+String(e.message).split("\n")[0])}
+}
+$("#fmt").onclick=fmt;
+ed.addEventListener("keydown",e=>{if(e.altKey&&e.shiftKey&&e.code==="KeyF"){e.preventDefault();fmt()}});
+const openH=()=>{hv.hidden=false;$("#hx").focus()},closeH=()=>{hv.hidden=true;ed.focus()};
+$("#hp").onclick=openH;$("#hx").onclick=closeH;
+hv.addEventListener("click",e=>{if(e.target===hv)closeH()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!hv.hidden)closeH()});
+$("#fm").onclick=()=>{fs=Math.max(10,fs-1);wrap.style.setProperty("--fs",fs+"px");sync()};
+$("#fp").onclick=()=>{fs=Math.min(24,fs+1);wrap.style.setProperty("--fs",fs+"px");sync()};
+addEventListener("message",e=>{if(e.source===fr.contentWindow&&e.data&&e.data.t)log(e.data.t,e.data.m)});
+
+function show(code){ed.value=code;ed.scrollTop=0;paint();run()}
+function free(){
+ cur=null;info.hidden=true;show(store.get(key())||FREE);
+}
+function load(l,i){
+ cur={l:l,i:i};const x=EX[l][i];
+ info.hidden=false;info.innerHTML="";
+ const b=document.createElement("b");b.textContent=l+" · "+x.t;
+ const p=document.createElement("span");p.textContent=x.d;
+ const dt=document.createElement("details"),sm=document.createElement("summary"),pre=document.createElement("pre");
+ sm.textContent="Voir la solution";pre.textContent=x.sol;dt.append(sm,pre);
+ info.append(b,p,dt);
+ show(store.get(key())||x.s);
+}
+$("#nx").onclick=()=>{
+ const l=lvl.value,n=EX[l].length;
+ let i=Math.floor(Math.random()*n);
+ if(cur&&cur.l===l&&n>1&&i===cur.i)i=(i+1)%n;
+ load(l,i);
+};
+$("#fr0").onclick=free;
+$("#rs").onclick=()=>{
+ if(cur){show(EX[cur.l][cur.i].s)}else{show(FREE)}
+};
+document.querySelectorAll(".tg").forEach(b=>b.onclick=()=>{document.body.dataset.v=b.dataset.v});
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+free();
+addEventListener("load",run);
+</script>
+</body>
+</html>
