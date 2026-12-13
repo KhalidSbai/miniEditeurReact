@@ -61,7 +61,7 @@ kbd,#help code{background:var(--bg);border:1px solid var(--bd);border-radius:4px
 <header>
  <h1>Atelier React</h1>
  <select id="lvl" aria-label="Niveau"><option>Débutant</option><option selected>Intermédiaire</option><option>Avancé</option></select>
- <button class="p" id="nx">Nouvel exercice</button>
+ <button id="nx">Nouvel exercice</button>
  <button id="fr0">Mode libre</button>
  <button id="rs">Réinitialiser</button>
  <button id="fm" aria-label="Réduire la police">A−</button><button id="fp" aria-label="Agrandir la police">A+</button>
@@ -434,8 +434,9 @@ $("#fp").onclick=()=>{fs=Math.min(24,fs+1);wrap.style.setProperty("--fs",fs+"px"
 addEventListener("message",e=>{if(e.source===fr.contentWindow&&e.data&&e.data.t)log(e.data.t,e.data.m)});
 
 function show(code){ed.value=code;ed.scrollTop=0;paint();run()}
+function mark(){$("#nx").classList.toggle("p",!!cur);$("#fr0").classList.toggle("p",!cur)}
 function free(){
- cur=null;info.hidden=true;show(store.get(key())||FREE);
+ cur=null;info.hidden=false;info.innerHTML="";const b0=document.createElement("b");b0.textContent="Mode libre";const p0=document.createElement("span");p0.textContent="Écris ce que tu veux dans App. Ton code est enregistré dans ce navigateur.";info.append(b0,p0);mark();show(store.get(key())||FREE);
 }
 function load(l,i){
  cur={l:l,i:i};const x=EX[l][i];
@@ -445,7 +446,7 @@ function load(l,i){
  const dt=document.createElement("details"),sm=document.createElement("summary"),pre=document.createElement("pre");
  sm.textContent="Voir la solution";pre.textContent=x.sol;dt.append(sm,pre);
  info.append(b,p,dt);
- show(store.get(key())||x.s);
+ mark();show(store.get(key())||x.s);
 }
 $("#nx").onclick=()=>{
  const l=lvl.value,n=EX[l].length;

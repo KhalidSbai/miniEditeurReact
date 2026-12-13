@@ -1,4 +1,4 @@
-const V = "atelier-react-v1";
+const V = "atelier-react-v2";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png",
   "lib/babel.min.js", "lib/prettier-standalone.js", "lib/parser-babel.js",
   "lib/react.production.min.js", "lib/react-dom.production.min.js"];
